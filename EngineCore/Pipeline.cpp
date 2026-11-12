@@ -7,12 +7,16 @@ Pipeline::Pipeline(const std::string& a_name, const std::vector<ShaderPtr>& a_sh
 {
 	if (!a_shaders.empty())
 	{
-		//VkPipelineLayoutCreateInfo pipelineLayoutCreateInfo;
 		m_device = a_shaders[0]->device();
+		std::vector<VkVertexInputAttributeDescription> vertexDesc;
+		std::vector<VkDescriptorSetLayoutBinding> layoutBindings;
 		for (const auto& pShader : a_shaders)
 		{
+			vertexDesc.emplace_back(pShader->inputDesc());
+			layoutBindings.emplace_back(pShader->layoutBindings());
 			//
 		}
+		VkPipelineLayoutCreateInfo pipelineLayoutCreateInfo = createPipelineLayoutInfo(layoutBindings);
 	}
 }
 

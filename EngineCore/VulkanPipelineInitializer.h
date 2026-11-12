@@ -44,6 +44,21 @@ constexpr [[nodiscard]] VkPipelineVertexInputStateCreateInfo createPipelineVerte
 	};
 }
 
+template<typename VertexBindingContainer, typename VertexAttContainer>
+constexpr [[nodiscard]] VkPipelineVertexInputStateCreateInfo createPipelineVertexInputState(const VertexBindingContainer& a_vert,
+	const VertexAttContainer& a_vertAtt)
+{
+	return VkPipelineVertexInputStateCreateInfo{
+		.sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO,
+		.pNext = nullptr,
+		.flags = 0,
+		.vertexBindingDescriptionCount = static_cast<uint32_t>(a_vert.size()),
+		.pVertexBindingDescriptions = a_vert.data(),
+		.vertexAttributeDescriptionCount = static_cast<uint32_t>(a_vertAtt.size()),
+		.pVertexAttributeDescriptions = a_vertAtt.data()
+	};
+}
+
 constexpr [[nodiscard]] VkPipelineInputAssemblyStateCreateInfo createPipelineAssemblyState(const VkPrimitiveTopology a_topology,
 	const VkPipelineInputAssemblyStateCreateFlags a_flags,
 	const VkBool32 a_primitiveRestartEnable)

@@ -55,7 +55,8 @@ Shader::Shader(const std::string& a_name, const VkDevice a_device, const VkShade
 	if (SPV_REFLECT_RESULT_SUCCESS != spvReflectCreateShaderModule(a_shader.size(), a_shader.data(), &reflectModule))
 		SHADER_EXCEPT(m_shaderName.c_str(), "Can't reflect shader");
 
-	reflect_spirvReadVertexInput(m_shaderName, reflectModule, m_inputDesc);
+	if((a_flags & VK_SHADER_STAGE_VERTEX_BIT) == VK_SHADER_STAGE_VERTEX_BIT)
+		reflect_spirvReadVertexInput(m_shaderName, reflectModule, m_inputDesc);
 	reflect_spirvReadBindings(m_shaderName, reflectModule, a_flags, m_layoutBindings);
 	spvReflectDestroyShaderModule(&reflectModule);
 
