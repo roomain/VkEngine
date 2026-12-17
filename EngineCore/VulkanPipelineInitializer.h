@@ -7,7 +7,7 @@
 #include <vulkan/vulkan.hpp>
 
 template<typename DescSetLayoutContainer>
-constexpr [[nodiscard]] VkPipelineLayoutCreateInfo createPipelineLayoutInfo(const DescSetLayoutContainer& a_descSets)
+[[nodiscard]] constexpr VkPipelineLayoutCreateInfo createPipelineLayoutInfo(const DescSetLayoutContainer& a_descSets)
 {
 	return VkPipelineLayoutCreateInfo{
 		.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,
@@ -18,7 +18,7 @@ constexpr [[nodiscard]] VkPipelineLayoutCreateInfo createPipelineLayoutInfo(cons
 }
 
 template<typename DescSetLayoutContainer, typename PushConstContainer>
-constexpr [[nodiscard]] VkPipelineLayoutCreateInfo createPipelineLayoutInfo(const DescSetLayoutContainer& a_descSets,
+[[nodiscard]] constexpr VkPipelineLayoutCreateInfo createPipelineLayoutInfo(const DescSetLayoutContainer& a_descSets,
 	const PushConstContainer& a_pushConst)
 {
 	return VkPipelineLayoutCreateInfo{
@@ -31,7 +31,7 @@ constexpr [[nodiscard]] VkPipelineLayoutCreateInfo createPipelineLayoutInfo(cons
 	};
 }
 
-constexpr [[nodiscard]] VkPipelineVertexInputStateCreateInfo createPipelineVertexInputState()
+[[nodiscard]] constexpr VkPipelineVertexInputStateCreateInfo createPipelineVertexInputState()
 {
 	return VkPipelineVertexInputStateCreateInfo{
 		.sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO,
@@ -45,7 +45,7 @@ constexpr [[nodiscard]] VkPipelineVertexInputStateCreateInfo createPipelineVerte
 }
 
 template<typename VertexBindingContainer, typename VertexAttContainer>
-constexpr [[nodiscard]] VkPipelineVertexInputStateCreateInfo createPipelineVertexInputState(const VertexBindingContainer& a_vert,
+[[nodiscard]] constexpr VkPipelineVertexInputStateCreateInfo createPipelineVertexInputState(const VertexBindingContainer& a_vert,
 	const VertexAttContainer& a_vertAtt)
 {
 	return VkPipelineVertexInputStateCreateInfo{
@@ -59,7 +59,7 @@ constexpr [[nodiscard]] VkPipelineVertexInputStateCreateInfo createPipelineVerte
 	};
 }
 
-constexpr [[nodiscard]] VkPipelineInputAssemblyStateCreateInfo createPipelineAssemblyState(const VkPrimitiveTopology a_topology,
+[[nodiscard]] constexpr VkPipelineInputAssemblyStateCreateInfo createPipelineAssemblyState(const VkPrimitiveTopology a_topology,
 	const VkPipelineInputAssemblyStateCreateFlags a_flags,
 	const VkBool32 a_primitiveRestartEnable)
 {
@@ -72,7 +72,7 @@ constexpr [[nodiscard]] VkPipelineInputAssemblyStateCreateInfo createPipelineAss
 	};
 }
 
-constexpr [[nodiscard]] VkPipelineTessellationStateCreateInfo createPipelineTesselationState(
+[[nodiscard]] constexpr VkPipelineTessellationStateCreateInfo createPipelineTesselationState(
 	const VkPipelineTessellationStateCreateFlags a_flags,
 	const uint32_t a_controlPoints)
 {
@@ -84,7 +84,7 @@ constexpr [[nodiscard]] VkPipelineTessellationStateCreateInfo createPipelineTess
 	};
 }
 
-constexpr [[nodiscard]] VkPipelineRasterizationStateCreateInfo createPipelineRasterizationState(
+[[nodiscard]] constexpr VkPipelineRasterizationStateCreateInfo createPipelineRasterizationState(
 	const VkPipelineRasterizationStateCreateFlags a_flags)
 {
 	return VkPipelineRasterizationStateCreateInfo{
@@ -104,7 +104,7 @@ constexpr [[nodiscard]] VkPipelineRasterizationStateCreateInfo createPipelineRas
 	};
 }
 
-constexpr [[nodiscard]] VkPipelineMultisampleStateCreateInfo createPipelineMultisampleState(
+[[nodiscard]] constexpr VkPipelineMultisampleStateCreateInfo createPipelineMultisampleState(
 	const VkPipelineMultisampleStateCreateFlags a_flags,
 	const VkSampleCountFlagBits a_sampleFlag)
 {
@@ -121,7 +121,7 @@ constexpr [[nodiscard]] VkPipelineMultisampleStateCreateInfo createPipelineMulti
 	};
 }
 
-constexpr [[nodiscard]] VkPipelineDepthStencilStateCreateInfo createPipelineDepthStencilState(
+[[nodiscard]] constexpr VkPipelineDepthStencilStateCreateInfo createPipelineDepthStencilState(
 	const VkPipelineDepthStencilStateCreateFlags a_flag
 	)
 {
@@ -139,7 +139,7 @@ constexpr [[nodiscard]] VkPipelineDepthStencilStateCreateInfo createPipelineDept
 	};
 }
 
-constexpr [[nodiscard]] VkPipelineColorBlendStateCreateInfo createPipelineColorBlendState(
+[[nodiscard]] constexpr VkPipelineColorBlendStateCreateInfo createPipelineColorBlendState(
 	const VkPipelineColorBlendStateCreateFlags a_flag)
 {
 	return VkPipelineColorBlendStateCreateInfo {
@@ -154,7 +154,7 @@ constexpr [[nodiscard]] VkPipelineColorBlendStateCreateInfo createPipelineColorB
 };
 
 template<typename DynStateContainer>
-constexpr [[nodiscard]] VkPipelineDynamicStateCreateInfo createPipeline(
+[[nodiscard]] constexpr VkPipelineDynamicStateCreateInfo createPipeline(
 	const VkPipelineDynamicStateCreateFlags a_flags,
 	const DynStateContainer& a_container)
 {
@@ -168,7 +168,7 @@ constexpr [[nodiscard]] VkPipelineDynamicStateCreateInfo createPipeline(
 }
 
 template<typename StageContainer>
-constexpr [[nodiscard]] VkGraphicsPipelineCreateInfo createGraphicPipeline(
+[[nodiscard]] constexpr VkGraphicsPipelineCreateInfo createGraphicPipeline(
 	const StageContainer& a_stages,
 	const VkPipelineCreateFlags a_flags = 0)
 {
@@ -196,7 +196,7 @@ constexpr [[nodiscard]] VkGraphicsPipelineCreateInfo createGraphicPipeline(
 };
 
 
-constexpr [[nodiscard]] VkComputePipelineCreateInfo createComputePipeline(const VkPipelineCreateFlags a_flag)
+[[nodiscard]] constexpr VkComputePipelineCreateInfo createComputePipeline(const VkPipelineCreateFlags a_flag)
 {
 	return VkComputePipelineCreateInfo {
 		.sType = VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO,

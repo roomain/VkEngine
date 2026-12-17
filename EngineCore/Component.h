@@ -38,11 +38,11 @@ protected:
 
 public:
     void enable(const bool a_enable) { m_isEnabled = a_enable; }
-    constexpr [[nodiscard]] bool isEnabled()const noexcept { return m_isEnabled; }
+    [[nodiscard]] constexpr bool isEnabled()const noexcept { return m_isEnabled; }
     void setRelative(const bool a_relative) { m_isRelative = a_relative; }
-    constexpr [[nodiscard]] bool isRelative()const noexcept { return m_isRelative; }
-    inline [[nodiscard]] Transformation& transform() { return m_transform; }
-    inline [[nodiscard]] const glm::dmat4& workingMatrix()const noexcept
+    [[nodiscard]] constexpr bool isRelative()const noexcept { return m_isRelative; }
+    [[nodiscard]] inline Transformation& transform() { return m_transform; }
+    [[nodiscard]] inline const glm::dmat4& workingMatrix()const noexcept
     {
         return m_isRelative ? m_workingMatrix : m_transform.matrix();
     }

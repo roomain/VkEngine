@@ -35,9 +35,9 @@ public:
 	{
 		vkFreeCommandBuffers(m_logicalDevice, m_commandPool, Size, m_cmdBufArray.data());
 	}
-	constexpr [[nodiscard]] VkCommandBuffer operator [] (const uint32_t a_index) { return m_cmdBufArray[a_index]; }
-	constexpr [[nodiscard]] const VkCommandBuffer operator [] (const uint32_t a_index)const { return m_cmdBufArray[a_index]; }
-	constexpr [[nodiscard]] size_t size()const noexcept { return Size; }
+	[[nodiscard]] constexpr VkCommandBuffer operator [] (const uint32_t a_index) { return m_cmdBufArray[a_index]; }
+	[[nodiscard]] constexpr const VkCommandBuffer operator [] (const uint32_t a_index)const { return m_cmdBufArray[a_index]; }
+	[[nodiscard]] constexpr size_t size()const noexcept { return Size; }
 	using const_iterator = std::array<VkCommandBuffer, Size>::const_iterator;
 	[[nodiscard]] const_iterator cbegin() const { return m_cmdBufArray.cbegin(); }
 	[[nodiscard]] const_iterator cend() const { return m_cmdBufArray.cend(); }

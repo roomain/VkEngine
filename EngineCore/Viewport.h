@@ -56,17 +56,17 @@ public:
 		m_viewport.y += a_transY;
 	}
 
-	constexpr [[nodiscard]] float x()const { return m_viewport.x; }
+	[[nodiscard]] constexpr float x()const { return m_viewport.x; }
 
-	constexpr [[nodiscard]] float y()const { return m_viewport.y; }
+	[[nodiscard]] constexpr float y()const { return m_viewport.y; }
 
-	constexpr [[nodiscard]] float width()const { return m_viewport.width; }
+	[[nodiscard]] constexpr float width()const { return m_viewport.width; }
 
-	constexpr [[nodiscard]] float height()const { return m_viewport.height; }
+	[[nodiscard]] constexpr float height()const { return m_viewport.height; }
 
-	inline [[nodiscard]] const VkViewport& viewport()const { return m_viewport; }
+	[[nodiscard]] inline const VkViewport& viewport()const { return m_viewport; }
 
-	inline [[nodiscard]] bool grab(const float a_posX, const float a_posY, std::vector<ViewportTransform>& a_vGrabFun)
+	[[nodiscard]] inline bool grab(const float a_posX, const float a_posY, std::vector<ViewportTransform>& a_vGrabFun)
 	{
 		static constexpr float EPSILON = 3.f;
 		bool valid = false;
@@ -127,7 +127,7 @@ public:
 		return valid;
 	}
 
-	constexpr [[nodiscard]] bool isIn(const float a_posX, const float a_posY)
+	[[nodiscard]] constexpr bool isIn(const float a_posX, const float a_posY)
 	{
 		return a_posX >= m_viewport.x && a_posX <= (m_viewport.x + m_viewport.width) &&
 			a_posY >= m_viewport.y && a_posY <= (m_viewport.y + m_viewport.height);

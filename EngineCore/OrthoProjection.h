@@ -20,7 +20,7 @@ public:
 	OrthoProjection();
 	virtual ~OrthoProjection() final = default;
 	explicit OrthoProjection(const double& a_aspect);
-	inline [[nodiscard]] glm::dmat4 projectionMat()const noexcept final { return m_projectionMatrix; }
+	[[nodiscard]] inline glm::dmat4 projectionMat()const noexcept final { return m_projectionMatrix; }
 	void setZoom(const double& a_zoom) final;
 	inline double zoom()const final { return 1.0; }
 	void viewportResized(const unsigned int a_width, const unsigned int a_height) final;

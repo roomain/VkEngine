@@ -63,7 +63,7 @@ public:
         BinHeader heading;
         DeltaType type;
     };
-    constexpr [[nodiscard]] bool modified()const noexcept { return m_isModified; }
+    [[nodiscard]] constexpr bool modified()const noexcept { return m_isModified; }
     std::vector<Delta> diff(const Resources& a_resources)const;
     void merge(const Resources& a_other);
 

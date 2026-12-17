@@ -28,9 +28,9 @@ public:
 	NOT_COPIABLE(ManagedQueue)
 	explicit ManagedQueue(ManagedQueue&& other)noexcept = default;
 	virtual ~ManagedQueue();
-	constexpr [[nodiscard]] int familyIndex()const { return m_queueFamily; }
-	inline [[nodiscard]] VkQueue& get() { return m_queue.queue; }
-	inline [[nodiscard]] const VkQueue& get()const { return m_queue.queue; }
+	[[nodiscard]] constexpr int familyIndex()const { return m_queueFamily; }
+	[[nodiscard]] inline VkQueue& get() { return m_queue.queue; }
+	[[nodiscard]] inline const VkQueue& get()const { return m_queue.queue; }
 };
 
 #pragma warning(pop)

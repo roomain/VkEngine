@@ -38,10 +38,10 @@ public:
 	Texture() = delete;
 	virtual ~Texture();
 	template<typename Type>
-	constexpr [[nodiscard]] VkFormat format()const { return m_parameters.format; }
-	constexpr [[nodiscard]] uint32_t width()const { return m_parameters.width; }
-	constexpr [[nodiscard]] uint32_t height()const { return m_parameters.height; }
-	constexpr [[nodiscard]] VkImage imageData()const { return m_image; }
+	[[nodiscard]] constexpr VkFormat format()const { return m_parameters.format; }
+	[[nodiscard]] constexpr uint32_t width()const { return m_parameters.width; }
+	[[nodiscard]] constexpr uint32_t height()const { return m_parameters.height; }
+	[[nodiscard]] constexpr VkImage imageData()const { return m_image; }
 
 };
 

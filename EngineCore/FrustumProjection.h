@@ -25,7 +25,7 @@ public:
 	FrustumProjection();
 	virtual ~FrustumProjection() final = default;
 	explicit FrustumProjection(const double& a_fovY, const double& a_aspect = 1.0, const double a_near = 1.0, const double& a_far = std::numeric_limits<double>::infinity());
-	inline [[nodiscard]] glm::dmat4 projectionMat()const noexcept final { return m_projectionMatrix; }
+	[[nodiscard]] inline glm::dmat4 projectionMat()const noexcept final { return m_projectionMatrix; }
 	void setZoom(const double& a_zoom) final;
 	inline double zoom()const final { return m_zoom; }
 	void viewportResized(const unsigned int a_width, const unsigned int a_height) final;

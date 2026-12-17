@@ -47,10 +47,10 @@ public:
 		}
 		m_releaseSignal(m_queueFamily, Size, queueIndicies.data());
 	}
-	constexpr [[nodiscard]] int familyIndex()const { return m_queueFamily; }
-	constexpr [[nodiscard]] VkQueue operator [] (const uint32_t a_index) { return m_queueArray[a_index].queue; }
-	constexpr [[nodiscard]] const VkQueue operator [] (const uint32_t a_index)const { return m_queueArray[a_index].queue; }
-	constexpr [[nodiscard]] size_t size()const noexcept { return Size; }
+	[[nodiscard]] constexpr int familyIndex()const { return m_queueFamily; }
+	[[nodiscard]] constexpr VkQueue operator [] (const uint32_t a_index) { return m_queueArray[a_index].queue; }
+	[[nodiscard]] constexpr const VkQueue operator [] (const uint32_t a_index)const { return m_queueArray[a_index].queue; }
+	[[nodiscard]] constexpr size_t size()const noexcept { return Size; }
 
 	using const_iterator = std::array<Queue, Size>::const_iterator;
 	[[nodiscard]] const_iterator cbegin() const { return m_queueArray.cbegin(); }

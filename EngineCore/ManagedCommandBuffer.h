@@ -22,5 +22,5 @@ public:
 	ManagedCommandBuffer() = delete;
 	NOT_COPIABLE(ManagedCommandBuffer)
 	virtual ~ManagedCommandBuffer();
-	inline [[nodiscard]] VkCommandBuffer& commandBuffer() { return m_cmdBuffer; }
+	[[nodiscard]] inline VkCommandBuffer& commandBuffer() { return m_cmdBuffer; }
 };

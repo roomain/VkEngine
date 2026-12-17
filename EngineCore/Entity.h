@@ -23,12 +23,12 @@ private:
 	Transformation m_transform;
 
 public:
-	inline [[nodiscard]] Transformation& transform()
+	[[nodiscard]] inline Transformation& transform()
 	{
 		return m_transform;
 	}
 
-	inline [[nodiscard]] EngineComponentPtr rootComponent()const
+	[[nodiscard]] inline EngineComponentPtr rootComponent()const
 	{
 		return m_rootComponent;
 	}

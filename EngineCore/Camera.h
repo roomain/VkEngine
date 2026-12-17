@@ -23,7 +23,7 @@ public:
 	Camera();
 	explicit Camera(const ProjectionPtr& a_projection);
 	void setProjection(const ProjectionPtr& a_projection) { m_projection = a_projection; }
-	inline [[nodiscard]] ProjectionPtr projection() const noexcept { return m_projection; }
+	[[nodiscard]] inline ProjectionPtr projection() const noexcept { return m_projection; }
 	virtual void update(const float a_time){/*no implementation here*/ }
 };
 
