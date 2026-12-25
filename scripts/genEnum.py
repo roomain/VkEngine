@@ -5,7 +5,7 @@ import os
 import datetime
 
 commentary_pattern = r'(?:\s|//[^\n]*|/\*.*?\*/)*'
-enum_pattern = r'(?:typedef\s+enum\s+)(\w+)\s+\{([^}]*)\}'
+enum_pattern = r'(?:typedef\s+enum\s+(?:VKAPI_NODISCARD\s+)?)(\w+)\s+\{([^}]*)\}'
 value_pattern = r'\s+(\w+)\s+=\s+-?(\w+)'
 ifdef_pattern = r'#ifdef.*'
 endif_pattern = r'#endif'

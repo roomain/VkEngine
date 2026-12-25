@@ -66,7 +66,7 @@ public:
 
 	[[nodiscard]] inline const VkViewport& viewport()const { return m_viewport; }
 
-	[[nodiscard]] inline bool grab(const float a_posX, const float a_posY, std::vector<ViewportTransform>& a_vGrabFun)
+	/*[[nodiscard]]*/ inline bool grab(const float a_posX, const float a_posY, std::vector<ViewportTransform>& a_vGrabFun)
 	{
 		static constexpr float EPSILON = 3.f;
 		bool valid = false;

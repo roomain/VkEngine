@@ -1,6 +1,5 @@
 #include "pch.h"
 #include "Shader.h"
-#include "Resources.h"
 #include "enumerate.h"
 #include "spirv_reflect.h"
 

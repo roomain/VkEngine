@@ -211,6 +211,7 @@ genEnum.py $(VULKAN_INC)\vulkan\vulkan_core.h $(ProjectDir)VkEnumMacros.h</Comma
     <ClInclude Include="Exceptions.h" />
     <ClInclude Include="Log.h" />
     <ClInclude Include="Shader.h" />
+    <ClInclude Include="ShaderVulkanReflection.h" />
     <ClInclude Include="StaticMeshPipeline.h" />
     <ClInclude Include="ParallelWorker.h" />
     <ClInclude Include="enginecore_globals.h" />
@@ -266,6 +267,7 @@ genEnum.py $(VULKAN_INC)\vulkan\vulkan_core.h $(ProjectDir)VkEnumMacros.h</Comma
     <ClCompile Include="ManagedCommandBuffer.cpp" />
     <ClCompile Include="ManagedQueue.cpp" />
     <ClCompile Include="Shader.cpp" />
+    <ClCompile Include="ShaderVulkanReflection.cpp" />
     <ClCompile Include="StaticMeshPipeline.cpp" />
     <ClCompile Include="Pipeline.cpp" />
     <ClCompile Include="Renderer.cpp" />

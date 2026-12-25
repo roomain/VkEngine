@@ -29,7 +29,7 @@ template<> \
 class Flag<Base>\
 {\
 public: \
-    static [[nodiscard]] constexpr std::string to_string(const Type a_value) \
+    [[nodiscard]] static constexpr std::string to_string(const Type a_value) \
     { \
         unsigned int iValue = static_cast<unsigned int>(a_value);\
         std::string strValue;

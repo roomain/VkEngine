@@ -19,23 +19,23 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BinaryData.h" />
+    <ClInclude Include="BinaryFile.h" />
     <ClInclude Include="Compiler.h" />
-    <ClInclude Include="GLSLResourceCompiler.h" />
     <ClInclude Include="Callbacks.h" />
-    <ClInclude Include="ResourceChecker.h" />
-    <ClInclude Include="ResourceFile.h" />
-    <ClInclude Include="Resources.h" />
+    <ClInclude Include="crc_compute.h" />
+    <ClInclude Include="Resource.h" />
     <ClInclude Include="Resource_globals.h" />
+    <ClInclude Include="ShaderDataDescription.h" />
+    <ClInclude Include="ShaderGLSLCompiler.h" />
     <ClInclude Include="ShaderResourceCompiler.h" />
+    <ClInclude Include="SlangCompiler.h" />
     <ClInclude Include="SlangResourceCompiler.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="GLSLResourceCompiler.cpp" />
-    <ClCompile Include="ResourceChecker.cpp" />
-    <ClCompile Include="ResourceFile.cpp" />
-    <ClCompile Include="Resources.cpp" />
-    <ClCompile Include="ShaderResourceCompiler.cpp" />
-    <ClCompile Include="SlangResourceCompiler.cpp" />
+    <ClCompile Include="crc_compute.cpp" />
+    <ClCompile Include="ShaderGLSLCompiler.cpp" />
+    <ClCompile Include="SlangCompiler.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
@@ -88,6 +88,8 @@
     <Import Project="..\props\slang.props" />
     <Import Project="..\props\common.props" />
     <Import Project="..\props\glslCompiler.props" />
+    <Import Project="..\props\vulkan.props" />
+    <Import Project="..\props\spirv_reflect.props" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
@@ -95,6 +97,8 @@
     <Import Project="..\props\slang.props" />
     <Import Project="..\props\common.props" />
     <Import Project="..\props\glslCompiler.props" />
+    <Import Project="..\props\vulkan.props" />
+    <Import Project="..\props\spirv_reflect.props" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">

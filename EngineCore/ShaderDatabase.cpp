@@ -2,12 +2,28 @@
 #include <filesystem>
 #include <algorithm>
 #include "ShaderDatabase.h"
-#include "ResourceChecker.h"
 #include "Shader.h"
 #include "ShaderResourceCompiler.h"
-#include "ResourceFile.h"
+#include "ShaderGLSLCompiler.h"
+#include "ShaderSlangCompiler.h"
 #include "Device.h"
 #include "enumerate.h"
+
+void serialize(std::ofstream& a_file, const ShaderDescription& a_desc)
+{
+	a_file.write(reinterpret_cast<const char*>(&a_desc), sizeof(ShaderDescription));
+}
+
+ShaderDescription deserialize(std::ifstream& a_file)
+{
+	ShaderDescription desc;
+	a_file.read(reinterpret_cast<char*>(&desc), sizeof(ShaderDescription));
+	return desc;
+}
+
+BinaryCodec<ShaderDescription> ShaderDatabase::s_codec{
+		serialize, deserialize
+};
 
 const std::vector<std::string> g_shaderExt = {
 				".slang",
@@ -45,31 +61,43 @@ VkShaderStageFlags shaderTypeFromExtension(const std::string_view a_shaderName)
 	return flag;
 }
 
+class ResourcesLogging : public IResourcesLogging
+{
+public:
+	ResourcesLogging() = default;
+	~ResourcesLogging() = default;
+
+	void logCompileError(const std::string& a_message) override
+	{
+		Log::error("{}", a_message);
+	}
+
+	void range(const unsigned int a_range, const unsigned int a_current)override
+	{
+		float percent = static_cast<float>(a_current) / static_cast<float>(a_range) * 100;		 
+		Log::info("loading {}%", percent);
+	}
+};
+
 
 ShaderDatabase::ShaderDatabase(const std::string& a_resourceFilename, const std::shared_ptr<Device>& a_device, const std::string& a_shaderpath) :
 	m_shadersDirectory{ a_shaderpath }, m_device{ a_device }
 {
-	m_compiler = std::make_unique<ShaderResourceCompiler>();
-	std::replace(m_shadersDirectory.begin(), m_shadersDirectory.end(), '/', '\\');
-	if (a_device)
-	{
-		const CheckerParameters checkerParam{
-			.callbacks {
-				.logCallback = [](const std::string& a_log) { Log::error("{}", a_log); },
-				.rangeCallback = nullptr,
-				.errorCounterCallback = [](const unsigned int a_count) { Log::error("{} errors", a_count); }
-			},
-			.extensions = g_shaderExt
-		};
-		ResourceFile file;
-		file.loadAllFile(a_resourceFilename);
-		ResourceChecker checker(checkerParam, a_shaderpath);
-		for (auto iter = file.binaryBegin(); iter != file.binaryEnd(); iter++)
-			m_database.try_emplace(iter->first, std::make_shared<Shader>(iter->first, a_device->deviceContext().vkDevice, shaderTypeFromExtension(iter->first), iter->second));
+	m_resourceFile = std::make_unique<Resource<ShaderDescription>>(a_resourceFilename, s_ResourceVersion, ShaderDatabase::s_codec);
+	m_resourceFile->addCompiler<ShaderGLSLCompiler>(".vert");
+	m_resourceFile->addCompiler<ShaderGLSLCompiler>(".tesc");
+	m_resourceFile->addCompiler<ShaderGLSLCompiler>(".tese");
+	m_resourceFile->addCompiler<ShaderGLSLCompiler>(".geom");
+	m_resourceFile->addCompiler<ShaderGLSLCompiler>(".frag");
+	m_resourceFile->addCompiler<ShaderGLSLCompiler>(".comp");
+	m_resourceFile->addCompiler<ShaderGLSLCompiler>(".task");
+	m_resourceFile->addCompiler<ShaderGLSLCompiler>(".mesh");
+	m_resourceFile->addCompiler<ShaderSlangCompiler>(".slang");
 
-		if (file.modified())
-			file.save();
-	}
+	ResourcesLogging resLog;
+	m_resourceFile->update(resLog, m_shadersDirectory, g_shaderExt);
+
+	// todo
 }
 
 ShaderDatabase::~ShaderDatabase()
@@ -90,16 +118,16 @@ bool ShaderDatabase::addShaders(const std::vector<std::string>& a_files)
 
 bool ShaderDatabase::addShader(const std::string& a_file)
 {
-	if (auto pDevice = m_device.lock())
-	{
-		auto expectedBin = m_compiler->compile(a_file);
-		if (expectedBin.has_value())
-		{
-			auto file = std::filesystem::path(a_file).filename().string();
-			m_database.try_emplace(file, std::make_shared<Shader>(file, pDevice->deviceContext().vkDevice, shaderTypeFromExtension(file), expectedBin.value()));
-			// to test no overwrite
-			return std::filesystem::copy_file(std::filesystem::path(a_file), std::filesystem::path(m_shadersDirectory));
-		}
-	}
+	//if (auto pDevice = m_device.lock())
+	//{
+	//	auto expectedBin = m_compiler->compile(a_file);
+	//	if (expectedBin.has_value())
+	//	{
+	//		auto file = std::filesystem::path(a_file).filename().string();
+	//		m_database.try_emplace(file, std::make_shared<Shader>(file, pDevice->deviceContext().vkDevice, shaderTypeFromExtension(file), expectedBin.value()));
+	//		// to test no overwrite
+	//		return std::filesystem::copy_file(std::filesystem::path(a_file), std::filesystem::path(m_shadersDirectory));
+	//	}
+	//}
 	return false;
 }

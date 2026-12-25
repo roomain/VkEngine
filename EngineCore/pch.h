@@ -21,5 +21,6 @@
 #include "Exceptions.h"
 #include "EngineParameters.h"
 #include "CheckParameters.h"
+#include "VkEnumToString.h"
 
 #endif //PCH_H

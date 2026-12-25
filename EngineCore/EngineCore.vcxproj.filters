@@ -267,6 +267,9 @@
     <ClInclude Include="Shader.h">
       <Filter>Fichiers d%27en-tête\shader</Filter>
     </ClInclude>
+    <ClInclude Include="ShaderVulkanReflection.h">
+      <Filter>Fichiers d%27en-tête\shader</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -354,6 +357,9 @@
       <Filter>Fichiers sources\Pipeline</Filter>
     </ClCompile>
     <ClCompile Include="Shader.cpp">
+      <Filter>Fichiers sources\shader</Filter>
+    </ClCompile>
+    <ClCompile Include="ShaderVulkanReflection.cpp">
       <Filter>Fichiers sources\shader</Filter>
     </ClCompile>
   </ItemGroup>

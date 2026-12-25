@@ -34,10 +34,10 @@ private:
 
 	std::vector<SwapChainFrame> m_frames;			/*!< frames*/
 
-	static [[nodiscard]] uint32_t getImageCount(const VkSurfaceCapabilitiesKHR& a_surfCaps);
-	static [[nodiscard]] VkSurfaceFormatKHR findSurfaceFormat(const VkPhysicalDevice& a_physDev, const VkSurfaceKHR a_surf);
-	static [[nodiscard]] VkCompositeAlphaFlagBitsKHR findCompositeAlpha(const VkSurfaceCapabilitiesKHR& a_surfCaps);
-	static [[nodiscard]] VkExtent2D getImageExtent(const VkSurfaceCapabilitiesKHR& a_surfCaps, const uint32_t a_width, const uint32_t a_height);
+	[[nodiscard]] static uint32_t getImageCount(const VkSurfaceCapabilitiesKHR& a_surfCaps);
+	[[nodiscard]] static VkSurfaceFormatKHR findSurfaceFormat(const VkPhysicalDevice& a_physDev, const VkSurfaceKHR a_surf);
+	[[nodiscard]] static VkCompositeAlphaFlagBitsKHR findCompositeAlpha(const VkSurfaceCapabilitiesKHR& a_surfCaps);
+	[[nodiscard]] static VkExtent2D getImageExtent(const VkSurfaceCapabilitiesKHR& a_surfCaps, const uint32_t a_width, const uint32_t a_height);
 	void createImageBuffers();
 	void releaseSwapchain(VkSwapchainKHR a_oldSwapChain);
 	void createSwapChain(const uint32_t a_width, const uint32_t a_height);	

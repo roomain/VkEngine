@@ -20,7 +20,7 @@ private:
 	static inline const std::string COMMON_FMT = "[%TimeStamp%][%Severity%]:  %Message%";
 public:
 	/*@brief set log file return false if can't create file*/
-	static [[nodiscard]] bool initLog(const std::string& a_logFilePath);
+	[[nodiscard]] static bool initLog(const std::string& a_logFilePath);
 	static void initLog();
 	
 	template<typename... Args>

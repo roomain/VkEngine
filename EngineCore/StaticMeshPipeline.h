@@ -5,14 +5,16 @@
 * @author Roomain
 ************************************************/
 #include <vector>
+#include <string>
+#include <memory>
 #include "Pipeline.h"
+#include "Device.h"
 #include "enginecore_globals.h"
-
 
 class ENGINECORE_EXPORT StaticMeshPipeline : public Pipeline
 {
 public:
 	StaticMeshPipeline() = delete;
-	explicit StaticMeshPipeline(const std::string& a_name, const std::weak_ptr<Device>& a_device, const std::vector<ShaderInfo>& a_shaders);
+	explicit StaticMeshPipeline(const std::string& a_name, const std::vector<ShaderInfo>& a_shaders);
 	~StaticMeshPipeline()final = default;
 };
