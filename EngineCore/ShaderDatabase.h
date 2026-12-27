@@ -16,10 +16,13 @@
 
 class Device;
 class ShaderResourceCompiler;
-class Shader;
+class ShaderVulkanReflection;
 
 
-using ShaderPtr = std::shared_ptr<Shader>;
+using ShaderReflectPtr = std::shared_ptr<ShaderVulkanReflection>;
+
+using MapStageDatabase = std::unordered_map<std::string, ShaderReflectPtr>;
+using MapShaderDatabase = std::unordered_map<VkShaderStageFlagBits, MapStageDatabase>;
 
 #pragma warning(push)
 #pragma warning( disable : 4251 )
@@ -38,10 +41,10 @@ public:
 	bool addShader(const std::string& a_file);
 
 private:
-	std::string m_shadersDirectory;								/*<! shader directory*/
-	std::weak_ptr<Device> m_device;								/*!< device*/
-	std::unique_ptr<Resource<ShaderDescription>> m_resourceFile;/*!< shader resource file*/
-	//std::unordered_map<std::string, ShaderPtr> m_database;	/*!< shader database*/
-	std::unique_ptr<ShaderResourceCompiler> m_compiler;			/*!< must be declare after destructor for forward declare*/
+	std::string m_shadersDirectory;									/*<! shader directory*/
+	std::weak_ptr<Device> m_device;									/*!< device*/
+	std::unique_ptr<Resource<ShaderDescription>> m_resourceFile;	/*!< shader resource file*/
+	MapShaderDatabase m_shaderDatabase;								/*!< shader database with reflection*/
+	std::unique_ptr<ShaderResourceCompiler> m_compiler;				/*!< must be declare after destructor for forward declare*/
 };
 #pragma warning(pop)

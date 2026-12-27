@@ -7,6 +7,7 @@
 #include <vector>
 #include <string>
 #include <optional>
+#include <functional>
 #include <source_location>
 #include <vulkan/vulkan.hpp>
 #include "spirv_reflect.h"
@@ -40,7 +41,7 @@ private:
 	void setupComputeInput(const SpvReflectInterfaceVariable* a_variable);
 
 public:
-	static void setupReflectionLogger(ReflectionLogger& a_logger) { s_Logger = a_logger; }
+	static void setupReflectionLogger(const ReflectionLogger& a_logger) { s_Logger = a_logger; }
 
 	ShaderVulkanReflection() = delete;
 	explicit ShaderVulkanReflection(VkDevice a_device, const Binary& a_data, const ShaderDescription& a_description);

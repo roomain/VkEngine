@@ -25,18 +25,6 @@ BinaryCodec<ShaderDescription> ShaderDatabase::s_codec{
 		serialize, deserialize
 };
 
-const std::vector<std::string> g_shaderExt = {
-				".slang",
-				".vert",
-				".tesc",
-				".tese",
-				".geom",
-				".frag",
-				".comp",
-				".task",
-				".mesh"
-		};
-
 
 VkShaderStageFlags shaderTypeFromExtension(const std::string_view a_shaderName)
 {
@@ -95,14 +83,17 @@ ShaderDatabase::ShaderDatabase(const std::string& a_resourceFilename, const std:
 	m_resourceFile->addCompiler<ShaderSlangCompiler>(".slang");
 
 	ResourcesLogging resLog;
-	m_resourceFile->update(resLog, m_shadersDirectory, g_shaderExt);
+	m_resourceFile->update(resLog, m_shadersDirectory);
 
-	// todo
+	for (auto iter = m_resourceFile->cbegin(); iter != m_resourceFile->cend(); ++iter)
+	{
+		//
+	}
 }
 
 ShaderDatabase::~ShaderDatabase()
 {
-	//
+	// todo
 }
 
 bool ShaderDatabase::addShaders(const std::vector<std::string>& a_files)

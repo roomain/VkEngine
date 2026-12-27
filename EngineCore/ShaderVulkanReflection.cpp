@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <functional>
 #include "ShaderVulkanReflection.h"
 #include "enumerate.h"
 #include "VulkanShaderInitializers.h"
@@ -151,18 +152,7 @@ void ShaderVulkanReflection::setupVertexInput(const SpvReflectInterfaceVariable*
 	}
 }
 
-void ShaderVulkanReflection::setupComputeInput(const SpvReflectInterfaceVariable* a_variable)
-{
-	if (a_variable->storage_class != SpvStorageClassOutput)
-	{
-		//m_uniformBindings.emplace_back(VkDescriptorSetLayoutBinding{
-		//	.location = a_variable->location,
-		//	.binding = 0,
-		//	.format = convert(a_variable->format),
-		//	.offset = 0
-		//	});
-	}
-}
+
 
 void ShaderVulkanReflection::setupBindings()
 {
@@ -178,9 +168,6 @@ void ShaderVulkanReflection::setupBindings()
 		{
 		case VK_SHADER_STAGE_VERTEX_BIT:
 			process(bindingInReflect, std::bind_front(&ShaderVulkanReflection::setupVertexInput, this));
-			break;
-		case VK_SHADER_STAGE_COMPUTE_BIT:
-			process(bindingInReflect, std::bind_front(&ShaderVulkanReflection::setupComputeInput, this));
 			break;
 		default:
 			break;
