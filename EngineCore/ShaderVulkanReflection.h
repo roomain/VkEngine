@@ -38,7 +38,6 @@ private:
 	void setupUniformBinding();
 	void setupPushConstants();
 	void setupVertexInput(const SpvReflectInterfaceVariable* a_variable);
-	void setupComputeInput(const SpvReflectInterfaceVariable* a_variable);
 
 public:
 	static void setupReflectionLogger(const ReflectionLogger& a_logger) { s_Logger = a_logger; }

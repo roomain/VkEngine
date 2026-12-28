@@ -21,3 +21,4 @@ using FileCRCMap = std::unordered_map<std::string, FileInfo>;
 
 [[nodiscard]] uint32_t computeCRC(const std::string& a_filename);
 [[nodiscard]] FileCRCMap getCRCs(const std::string& a_directory, const std::vector<std::string>& a_extensions);
+[[nodiscard]] FileCRCMap getCRCs(const std::vector<std::string>& a_files, const std::vector<std::string>& a_extensions);

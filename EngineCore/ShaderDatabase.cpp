@@ -1,13 +1,9 @@
 #include "pch.h"
-#include <filesystem>
-#include <algorithm>
 #include "ShaderDatabase.h"
-#include "Shader.h"
-#include "ShaderResourceCompiler.h"
 #include "ShaderGLSLCompiler.h"
 #include "ShaderSlangCompiler.h"
 #include "Device.h"
-#include "enumerate.h"
+#include "ShaderVulkanReflection.h"
 
 void serialize(std::ofstream& a_file, const ShaderDescription& a_desc)
 {
@@ -85,40 +81,70 @@ ShaderDatabase::ShaderDatabase(const std::string& a_resourceFilename, const std:
 	ResourcesLogging resLog;
 	m_resourceFile->update(resLog, m_shadersDirectory);
 
+	// init
+	m_shaderDatabase[VK_SHADER_STAGE_VERTEX_BIT];
+	m_shaderDatabase[VK_SHADER_STAGE_TESSELLATION_CONTROL_BIT];
+	m_shaderDatabase[VK_SHADER_STAGE_TESSELLATION_EVALUATION_BIT];
+	m_shaderDatabase[VK_SHADER_STAGE_GEOMETRY_BIT];
+	m_shaderDatabase[VK_SHADER_STAGE_FRAGMENT_BIT];
+	m_shaderDatabase[VK_SHADER_STAGE_COMPUTE_BIT];
+	m_shaderDatabase[VK_SHADER_STAGE_ALL_GRAPHICS];
+	m_shaderDatabase[VK_SHADER_STAGE_RAYGEN_BIT_KHR];
+	m_shaderDatabase[VK_SHADER_STAGE_ANY_HIT_BIT_KHR];
+	m_shaderDatabase[VK_SHADER_STAGE_CLOSEST_HIT_BIT_KHR];
+	m_shaderDatabase[VK_SHADER_STAGE_MISS_BIT_KHR];
+	m_shaderDatabase[VK_SHADER_STAGE_INTERSECTION_BIT_KHR];
+	m_shaderDatabase[VK_SHADER_STAGE_CALLABLE_BIT_KHR];
+	m_shaderDatabase[VK_SHADER_STAGE_TASK_BIT_EXT];
+	m_shaderDatabase[VK_SHADER_STAGE_MESH_BIT_EXT];
+	m_shaderDatabase[VK_SHADER_STAGE_SUBPASS_SHADING_BIT_HUAWEI];
+	m_shaderDatabase[VK_SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI];
+
+	size_t index = 0;
 	for (auto iter = m_resourceFile->cbegin(); iter != m_resourceFile->cend(); ++iter)
 	{
-		//
+		m_shaderDatabase[iter->shaderStage].emplace(iter->dataName.data(), ShaderEntry{index++, nullptr});
 	}
 }
 
-ShaderDatabase::~ShaderDatabase()
-{
-	// todo
-}
 
 bool ShaderDatabase::addShaders(const std::vector<std::string>& a_files)
 {
-	bool bOk = true;
-	for (const auto& filePath : a_files)
+	ResourcesLogging resLog;
+	if (m_resourceFile->add(resLog, a_files))
 	{
-		if (!(bOk &= addShader(filePath)))
-			break;
+		size_t index = 0;
+		for (auto iter = m_resourceFile->cbegin(); iter != m_resourceFile->cend(); ++iter)
+		{
+			if (!m_shaderDatabase[iter->shaderStage].contains(iter->dataName.data()))
+				m_shaderDatabase[iter->shaderStage].emplace(iter->dataName.data(), ShaderEntry{index,nullptr});
+			index++;
+		}
+		return true;
 	}
-	return bOk;
+	return false;
 }
 
-bool ShaderDatabase::addShader(const std::string& a_file)
+
+
+ShaderConst_iterator ShaderDatabase::cbegin(const VkShaderStageFlagBits a_stage)const
 {
-	//if (auto pDevice = m_device.lock())
-	//{
-	//	auto expectedBin = m_compiler->compile(a_file);
-	//	if (expectedBin.has_value())
-	//	{
-	//		auto file = std::filesystem::path(a_file).filename().string();
-	//		m_database.try_emplace(file, std::make_shared<Shader>(file, pDevice->deviceContext().vkDevice, shaderTypeFromExtension(file), expectedBin.value()));
-	//		// to test no overwrite
-	//		return std::filesystem::copy_file(std::filesystem::path(a_file), std::filesystem::path(m_shadersDirectory));
-	//	}
-	//}
-	return false;
+	return m_shaderDatabase.at(a_stage).cbegin();
+}
+
+ShaderConst_iterator ShaderDatabase::cend(const VkShaderStageFlagBits a_stage)const
+{
+	return m_shaderDatabase.at(a_stage).cend();
+}
+
+ShaderReflectPtr ShaderDatabase::loadshader(const VkShaderStageFlagBits a_stage, const std::string& a_name)
+{
+	if (!m_shaderDatabase[a_stage][a_name].shader)
+	{
+		m_shaderDatabase[a_stage][a_name].shader = std::make_shared<ShaderVulkanReflection>(
+			m_device.lock()->deviceContext().vkDevice,
+			m_resourceFile->read(m_shaderDatabase[a_stage][a_name].shaderIndex),
+			m_resourceFile->description(m_shaderDatabase[a_stage][a_name].shaderIndex));
+	}
+	return m_shaderDatabase[a_stage][a_name].shader;
 }

@@ -28,14 +28,12 @@
     <ClInclude Include="Resource_globals.h" />
     <ClInclude Include="ShaderDataDescription.h" />
     <ClInclude Include="ShaderGLSLCompiler.h" />
-    <ClInclude Include="ShaderResourceCompiler.h" />
-    <ClInclude Include="SlangCompiler.h" />
-    <ClInclude Include="SlangResourceCompiler.h" />
+    <ClInclude Include="ShaderSlangCompiler.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="crc_compute.cpp" />
     <ClCompile Include="ShaderGLSLCompiler.cpp" />
-    <ClCompile Include="SlangCompiler.cpp" />
+    <ClCompile Include="ShaderSlangCompiler.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
@@ -59,13 +57,13 @@
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
-    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
-    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>

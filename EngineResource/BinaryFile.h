@@ -76,6 +76,7 @@ public:
 	constexpr const_iterator cend()const { return m_metadata.cend(); }
 	[[nodiscard]] constexpr size_t countMetadata() const noexcept { return m_metadata.size(); }
 	[[nodiscard]] const Description& operator [] (const size_t& a_index)const { return m_metadata[a_index]; }
+	[[nodiscard]] const Description& description(const size_t& a_index)const { return m_metadata[a_index]; }
 	[[nodiscard]] std::vector<FileDiff> compare(const FileCRCMap& a_crcFiles)const override
 	{
 		std::vector<FileDiff> diff;

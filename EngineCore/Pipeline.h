@@ -10,9 +10,9 @@
 #include "enginecore_globals.h"
 
 class ShaderDatabase;
-class Shader;
+class ShaderVulkanReflection;
 
-using ShaderPtr = std::shared_ptr<Shader>;
+using ShaderReflectPtr = std::shared_ptr<ShaderVulkanReflection>;
 #pragma warning(push)
 #pragma warning( disable : 4251 )
 
@@ -32,7 +32,7 @@ protected:
 
 public:
 	Pipeline() = delete;
-	explicit Pipeline(const std::string& a_name, const std::vector<ShaderPtr>& a_shaders);
+	explicit Pipeline(const std::string& a_name, const std::vector<ShaderReflectPtr>& a_shaders);
 	virtual ~Pipeline();
 	virtual void setup(ShaderDatabase& a_database) = 0;
 	constexpr VkPipeline pipeline()const { return m_pipeline; }

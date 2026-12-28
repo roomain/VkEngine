@@ -154,7 +154,7 @@ public:
     constexpr const_iterator cend()const { return m_inputFile->cend(); }
     [[nodiscard]] constexpr size_t countDesc() const noexcept { return m_inputFile->countMetadata(); }
     [[nodiscard]] inline Binary read(const size_t& a_index) { return m_inputFile->read(a_index); }
-
+    [[nodiscard]] inline const Description& description(const size_t& a_index) { return m_inputFile->description(a_index); }
     [[nodiscard]] bool add(IResourcesLogging& a_logger, const std::vector<std::string>& a_files)
     {
         if (!m_inputFile || m_inputFile->isOpen())

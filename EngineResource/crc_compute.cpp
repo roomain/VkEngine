@@ -27,3 +27,18 @@ FileCRCMap getCRCs(const std::string& a_directory, const std::vector<std::string
     }
     return crcMap;
 }
+
+FileCRCMap getCRCs(const std::vector<std::string>& a_files, const std::vector<std::string>& a_extensions)
+{
+    FileCRCMap crcMap;
+    for (const auto& file : a_files)
+    {
+        std::filesystem::path filePath(file);
+        if (std::ranges::find(a_extensions, filePath.extension()) != a_extensions.cend())
+        {
+            crcMap.try_emplace(filePath.filename().string(), FileInfo{ filePath, computeCRC(file) });
+        }
+
+    }
+    return crcMap;
+}
