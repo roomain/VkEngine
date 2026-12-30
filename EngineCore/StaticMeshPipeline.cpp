@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "StaticMeshPipeline.h"
 
-StaticMeshPipeline::StaticMeshPipeline(const std::string& a_name,  const std::vector<ShaderReflectPtr>& a_shaders) : Pipeline(a_name, a_shaders)
+StaticMeshPipeline::StaticMeshPipeline(const std::string& a_name, VkDevice a_device,  const std::vector<ShaderReflectPtr>& a_shaders) : Pipeline(a_name, a_device, a_shaders)
 {
 	//std::vector<VkPipelineShaderStageCreateInfo> stagesInfos;
 	//for (const auto& [shaderType, shaderModule] : a_shaders)

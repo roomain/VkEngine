@@ -5,10 +5,8 @@
 * @author Roomain
 ************************************************/
 #include <vector>
-#include <string>
 #include <optional>
 #include <functional>
-#include <source_location>
 #include <vulkan/vulkan.hpp>
 #include "spirv_reflect.h"
 #include "BinaryData.h"
@@ -24,10 +22,10 @@ class ShaderVulkanReflection
 private:
 	static inline ReflectionLogger s_Logger;
 
-	SpvReflectShaderModule m_shaderReflectModule;
-	VkShaderModule m_shaderModule;
+	SpvReflectShaderModule m_shaderReflectModule;								/*!< spirv reflection module*/
+	VkShaderModule m_shaderModule = VK_NULL_HANDLE;								/*!< shader module*/
 	VkPipelineShaderStageCreateInfo m_stageCreateInfo;
-	VkShaderStageFlagBits m_shaderStage;
+	VkShaderStageFlagBits m_shaderStage;										/*!< shader type*/
 	std::vector<VkVertexInputAttributeDescription> m_vertexAttribInput;			/*!< vertex input attribute*/
 	std::optional<VkPipelineVertexInputStateCreateInfo> m_optVertexInput;		/*!< vertex input*/
 	std::vector<VkDescriptorSetLayoutBinding> m_uniformBindings;				/*!< uniform bindings*/
@@ -45,6 +43,11 @@ public:
 	ShaderVulkanReflection() = delete;
 	explicit ShaderVulkanReflection(VkDevice a_device, const Binary& a_data, const ShaderDescription& a_description);
 	~ShaderVulkanReflection();
+	[[nodiscard]] inline const VkPipelineShaderStageCreateInfo& shaderStageCreateInfo()const
+	{
+		return m_stageCreateInfo;
+	}
+
 	[[nodiscard]] constexpr VkShaderStageFlagBits shaderStage()const
 	{
 		return m_shaderStage;
@@ -53,6 +56,11 @@ public:
 	[[nodiscard]] constexpr VkShaderModule shaderModule()const
 	{
 		return m_shaderModule;
+	}
+	
+	[[nodiscard]] inline const std::vector<VkVertexInputAttributeDescription>& vertexAttibutes()const
+	{
+		return m_vertexAttribInput;
 	}
 
 	[[nodiscard]] inline const std::optional<VkPipelineVertexInputStateCreateInfo>& vertexInput()const

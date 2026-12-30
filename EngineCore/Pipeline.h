@@ -29,17 +29,17 @@ protected:
 	std::string m_pipelineName;
 	VkDevice m_device;
 	VkPipeline m_pipeline{ VK_NULL_HANDLE };
+	VkPipelineLayout m_pipelineLayout{ VK_NULL_HANDLE };
+	VkDescriptorSetLayout m_descriptorSetLayout{ VK_NULL_HANDLE };
 
 public:
 	Pipeline() = delete;
-	explicit Pipeline(const std::string& a_name, const std::vector<ShaderReflectPtr>& a_shaders);
+	explicit Pipeline(const std::string& a_name, VkDevice a_device, const std::vector<ShaderReflectPtr>& a_shaders);
 	virtual ~Pipeline();
 	virtual void setup(ShaderDatabase& a_database) = 0;
 	constexpr VkPipeline pipeline()const { return m_pipeline; }
 	[[nodiscard]] const std::string& name()const;
+	virtual void setup() = 0;
 };
-
-
-
 
 #pragma warning(pop)

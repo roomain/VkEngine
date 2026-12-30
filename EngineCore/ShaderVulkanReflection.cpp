@@ -243,11 +243,11 @@ ShaderVulkanReflection::ShaderVulkanReflection(VkDevice a_device, const Binary& 
 		return;
 	}
 
-	m_stageCreateInfo = initShaderStageCreateInfo(m_shaderStage, m_shaderModule);
-
 	setupBindings();
 	setupUniformBinding();
 	setupPushConstants();
+
+	m_stageCreateInfo = initShaderStageCreateInfo(m_shaderStage, m_shaderModule);
 }
 
 ShaderVulkanReflection::~ShaderVulkanReflection()
